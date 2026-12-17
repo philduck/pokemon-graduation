@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b57">
+  <title>A Little Evolution — A Graduation Gift</title>
+  <style>
+    :root {
+      --navy: #123b57;
+      --deep: #0b2b42;
+      --blue: #267b9c;
+      --aqua: #bfe8e9;
+      --pale: #edf8f6;
+      --paper: #f7f0df;
+      --ink: #23485a;
+      --muted: #66808a;
+      --gold: #d6ad5d;
+      --coral: #e59c82;
+      --shadow: 0 22px 60px rgba(8, 37, 57, .18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,.75), transparent 24rem),
+        radial-gradient(circle at 90% 35%, rgba(170,222,222,.45), transparent 28rem),
+        linear-gradient(145deg, #e7f3ef, #f7f0df 55%, #d9edf0);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .23;
+      background-image: radial-gradient(#2c7890 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    .shell { width: min(100% - 32px, 1050px); margin: 0 auto; padding: 22px 0 60px; }
+    .topline {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .16em; font: 700 10px/1.4 Arial, sans-serif;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-mark {
+      width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--navy); color: white; font: 700 13px Arial, sans-serif;
+      box-shadow: 0 0 0 4px rgba(38,123,156,.12);
+    }
+    .top-tag { border: 1px solid rgba(18,59,87,.18); padding: 7px 11px; border-radius: 99px; }
+    .hero {
+      position: relative; margin: 28px auto 22px; padding: clamp(26px, 6vw, 58px);
+      border-radius: 28px; overflow: hidden; color: white; text-align: center;
+      background: linear-gradient(125deg, rgba(11,43,66,.97), rgba(27,105,133,.94));
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px);
+      border: 1px solid rgba(207,244,241,.2);
+    }
+    .hero::before { width: 390px; height: 390px; left: -150px; top: -220px; box-shadow: 0 0 0 25px rgba(191,232,233,.04), 0 0 0 60px rgba(191,232,233,.035); }
+    .hero::after { width: 300px; height: 300px; right: -120px; bottom: -210px; box-shadow: 0 0 0 25px rgba(191,232,233,.05), 0 0 0 60px rgba(191,232,233,.035); }
+    .eyebrow { color: #bfe8e9; font: 700 10px/1.5 Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; }
+    h1 { margin: 13px 0 10px; font-size: clamp(36px, 7vw, 66px); line-height: .98; font-weight: 500; letter-spacing: -.04em; }
+    .hero p { max-width: 550px; margin: 16px auto 25px; color: #d8ecec; font-size: clamp(15px, 2vw, 18px); line-height: 1.7; }
+    .hero-art { height: clamp(155px, 25vw, 230px); display: flex; align-items: center; justify-content: center; margin: -3px auto 8px; }
+    .hero-art img { height: 100%; max-width: 90%; object-fit: contain; filter: drop-shadow(0 15px 15px rgba(0,0,0,.25)); animation: float 4s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+    .primary, .secondary {
+      border: 0; border-radius: 99px; padding: 13px 23px; cursor: pointer;
+      font: 700 11px Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .primary { background: var(--paper); color: var(--navy); box-shadow: 0 7px 0 rgba(0,0,0,.12); }
+    .primary:hover, .secondary:hover { transform: translateY(-2px); }
+    .primary:active, .secondary:active { transform: translateY(1px); }
+    .secondary { background: transparent; color: var(--navy); border: 1px solid rgba(18,59,87,.25); }
+    .progress-wrap { margin: 28px auto 25px; max-width: 720px; }
+    .progress-label { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font:700 10px Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
+    .progress-track { height: 6px; margin-top: 10px; background: rgba(18,59,87,.12); border-radius: 99px; overflow:hidden; }
+    .progress-fill { height:100%; width:0%; background: linear-gradient(90deg, #4b9bb1, var(--gold)); border-radius:99px; transition:width .55s ease; }
+    .journey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 0 auto 24px; max-width: 850px; }
+    .step {
+      padding: 13px 10px; border: 1px solid rgba(18,59,87,.13); background: rgba(255,255,255,.48);
+      border-radius: 15px; color: #78909a; cursor: pointer; text-align: left; transition: .2s;
+    }
+    .step.active { background: rgba(255,255,255,.9); border-color: #5da4b4; color: var(--navy); box-shadow: 0 8px 25px rgba(18,59,87,.08); }
+    .step.done .step-num { background: #5d9e9e; color: white; }
+    .step-head { display:flex; align-items:center; gap:8px; }
+    .step-num { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:#e1ece9; font:700 10px Arial,sans-serif; }
+    .step strong { font:700 10px Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .step small { display:block; margin:7px 0 0 33px; font-size:12px; }
+    .panel {
+      display:none; max-width:850px; margin:0 auto; padding: clamp(20px, 4vw, 38px);
+      border:1px solid rgba(18,59,87,.13); border-radius:25px;
+      background:rgba(255,255,255,.78); box-shadow:0 16px 50px rgba(18,59,87,.09);
+      animation: appear .45s ease both;
+    }
+    .panel.active { display:block; }
+    @keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .panel-grid { display:grid; grid-template-columns: .9fr 1.1fr; gap: clamp(18px, 4vw, 42px); align-items:center; }
+    .pokemon-stage {
+      position:relative; min-height:290px; display:grid; place-items:center; border-radius:21px; overflow:hidden;
+      background:
+        radial-gradient(ellipse at 50% 76%, rgba(255,255,255,.9), transparent 43%),
+        linear-gradient(145deg, #d7eeee, #eaf4e9);
+    }
+    .pokemon-stage::before {
+      content:""; position:absolute; width:75%; height:75%; border:1px solid rgba(38,123,156,.15);
+      border-radius:50%; box-shadow:0 0 0 18px rgba(255,255,255,.14), 0 0 0 38px rgba(255,255,255,.12);
+    }
+    .pokemon-stage img { position:relative; z-index:1; width:88%; height:270px; object-fit:contain; filter:drop-shadow(0 15px 12px rgba(25,65,75,.2)); }
+    .stage-number { position:absolute; top:15px; left:17px; color:#62858d; font:700 10px Arial,sans-serif; letter-spacing:.17em; }
+    .copy .kicker { color:#548b9a; font:700 10px Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    .copy h2 { margin:9px 0 2px; color:var(--navy); font-size:clamp(34px,5vw,48px); font-weight:500; letter-spacing:-.04em; }
+    .subtitle { color:#78909a; font:700 10px Arial,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+    .copy p { color:#526e79; font-size:16px; line-height:1.8; }
+    .personal-note {
+      margin-top:19px; padding:15px 17px; border-left:3px solid var(--coral);
+      background:#fbf4e9; color:#6b6255; font-size:14px; line-height:1.7; border-radius:0 12px 12px 0;
+    }
+    .type-pill { display:inline-block; margin-top:10px; padding:7px 11px; border-radius:99px; background:#d9eeee; color:#28667a; font:700 9px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .panel-actions { display:flex; justify-content:space-between; gap:12px; margin-top:27px; }
+    .evolve-line { text-align:center; margin:23px auto 0; color:#9a865b; font:700 10px Arial,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+    .evolve-line span { display:inline-block; margin:0 8px; color:var(--gold); font-size:17px; vertical-align:-2px; }
+    .final-panel { text-align:center; }
+    .final-panel .pokemon-stage { max-width:470px; margin:0 auto 25px; min-height:320px; background:radial-gradient(ellipse at center, #fff8df, transparent 65%), linear-gradient(145deg,#e9e5cf,#d7e9e4); }
+    .final-panel .pokemon-stage img { height:300px; }
+    .final-panel h2 { color:var(--navy); font-size:clamp(36px,6vw,55px); font-weight:500; margin:10px 0; }
+    .final-message { max-width:610px; margin:12px auto 20px; color:#526e79; font-size:17px; line-height:1.9; white-space:pre-line; }
+    .signature { color:#a17b3c; font-style:italic; font-size:19px; margin:20px 0 26px; }
+    .edit-hint { max-width:850px; margin:17px auto 0; color:#78909a; font:11px/1.6 Arial,sans-serif; text-align:center; }
+    footer { margin-top:38px; text-align:center; color:#78909a; font:10px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    .sparkle { color:var(--gold); }
+    @media (max-width:680px) {
+      .shell { width:min(100% - 22px, 1050px); padding-top:14px; }
+      .topline { font-size:9px; }
+      .hero { border-radius:21px; margin-top:18px; }
+      .journey { gap:6px; }
+      .step { padding:10px 7px; }
+      .step strong { font-size:8px; letter-spacing:.04em; }
+      .step small { font-size:10px; margin-left:0; }
+      .step-head { gap:5px; }
+      .step-num { width:21px; height:21px; }
+      .panel-grid { grid-template-columns:1fr; }
+      .pokemon-stage { min-height:235px; }
+      .pokemon-stage img { height:220px; }
+      .copy { text-align:center; }
+      .personal-note { text-align:left; }
+      .panel-actions { margin-top:20px; }
+      .final-panel .pokemon-stage { min-height:250px; }
+      .final-panel .pokemon-stage img { height:240px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="shell">
+    <div class="topline">
+      <div class="brand"><span class="brand-mark">✦</span><span>A little something for you</span></div>
+      <span class="top-tag">A graduation adventure</span>
+    </div>
+
+    <section class="hero" id="welcome">
+      <div class="eyebrow">A story of creativity · growth · becoming</div>
+      <h1>A Little<br>Evolution</h1>
+      <p>Happy Graduation BWABO. This is for you and for you to look back on your journey as an artist. CONGRATULATIONS!!!</p>
+      <div class="hero-art">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/258.png" alt="Mudkip official Pokémon artwork">
+      </div>
+      <button class="primary" id="beginBtn">Begin your journey <span aria-hidden="true">→</span></button>
+    </section>
+
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-label"><span>Your evolution journey</span><span id="progressText">Step 1 of 4</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <nav class="journey" id="journeyNav" aria-label="Journey stages" hidden>
+      <button class="step active" data-step="0"><span class="step-head"><span class="step-num">01</span><strong>Mudkip</strong></span><small>The beginning</small></button>
+      <button class="step" data-step="1"><span class="step-head"><span class="step-num">02</span><strong>Marshtomp</strong></span><small>The growth</small></button>
+      <button class="step" data-step="2"><span class="step-head"><span class="step-num">03</span><strong>Swampert</strong></span><small>The graduate</small></button>
+    </nav>
+
+    <section class="panel" id="stage0">
+      <div class="panel-grid">
+        <div class="pokemon-stage">
+          <span class="stage-number">NO. 258 · THE FIRST STEP</span>
+          <img src="images/mudkip.png" alt="Mudkip official Pokémon artwork">
+        </div>
+        <div class="copy">
+          <div class="kicker">Chapter one · The beginning</div>
+          <h2>Mudkip</h2>
+          <div class="subtitle">Every artist starts somewhere</div>
+          <span class="type-pill">Water type · A creative spark</span>
+          <p>Before everything you were just a kid! You were just beginning your art journey and drawing (what I imagine) silly and cute photos</p>
+          <div class="personal-note" contenteditable="true" data-edit="mudkip">This is where it all began. I hope you never disonnect with your inner child, always remember where your origin comes from because this is where you ended up. IM SO PROUD OF YOU</div>
+        </div>
+      </div>
+      <div class="evolve-line">A little curiosity becomes <span>✧</span> something more</div>
+      <div class="panel-actions"><span></span><button class="primary next-btn" data-next="1">Continue journey →</button></div>
+    </section>
+
+    <section class="panel" id="stage1">
+      <div class="panel-grid">
+        <div class="pokemon-stage">
+          <span class="stage-number">NO. 259 · THE NEXT CHAPTER</span>
+          <img src="images/marshtomp.png" alt="Marshtomp official Pokémon artwork">
+        </div>
+        <div class="copy">
+          <div class="kicker">Chapter two · The growth</div>
+          <h2>Marshtomp</h2>
+          <div class="subtitle">Growth is its own kind of art</div>
+          <span class="type-pill">Water · Ground · Finding your footing</span>
+          <p>At this point in your journey, you were finding what works for you and what doesn't. Learning more about yourself as a person. Being molded into an amazing person.</p>
+          <div class="personal-note" contenteditable="true" data-edit="marshtomp">We are now at the middle of your journey and at this point you have been through so much already!! You have found out more about yourself, you progressed through you college at this point, you have learned so much. At this point, in your journey ME AND YOU MET :3</div>
+        </div>
+      </div>
+      <div class="evolve-line">Every challenge shapes <span>✧</span> who you become</div>
+      <div class="panel-actions"><button class="secondary back-btn" data-back="0">← Previous</button><button class="primary next-btn" data-next="2">Continue journey →</button></div>
+    </section>
+
+    <section class="panel" id="stage2">
+      <div class="panel-grid">
+        <div class="pokemon-stage">
+          <span class="stage-number">NO. 260 · A NEW HORIZON</span>
+          <img src="images/swampert.png" alt="Swampert official Pokémon artwork">
+        </div>
+        <div class="copy">
+          <div class="kicker">Chapter three · The graduate</div>
+          <h2>Swampert</h2>
+          <div class="subtitle">Look how far you've come</div>
+          <span class="type-pill">Water · Ground · A strength all your own</span>
+          <p>And finally, we are at the end of your journey. Through everything, all the hardwork that you put into, all the trials and tribulations, everything! you are here now bwabo and it all led to this. CONGRATULATIONS!!!</p>
+          <div class="personal-note" contenteditable="true" data-edit="swampert">I am so proud of you bwabs, you have achieved so much. And I hope you continue to hoard achievements in your future. Keep doing what you are doing, everything will work out and everything that is meant for you will find its way to you.</div>
+        </div>
+      </div>
+      <div class="evolve-line">The adventure doesn't end here <span>✧</span></div>
+      <div class="panel-actions"><button class="secondary back-btn" data-back="1">← Previous</button><button class="primary next-btn" data-next="3">One last thing →</button></div>
+    </section>
+
+    <section class="panel final-panel" id="stage3">
+      <div class="eyebrow" style="color:#a17b3c">A new chapter begins</div>
+      <div class="pokemon-stage">
+        <img src="images/kids.png" alt="Swampert official Pokémon artwork">
+      </div>
+      <div class="eyebrow" style="color:#a17b3c">CONGRATULATIONS BWABS</div>
+      <h2>You did it.</h2>
+      <div class="final-message" contenteditable="true" data-edit="final">I'm so proud of you and everything you've accomplished. You are such an amazing girl and you deserve your flowers, this is your moment bwabs!!!
+
+I can't wait to see what kind of person you become, and I can't to be there for you every step of the way. Every triumph and every pitfall I know how amazing you are. Me and you will get through it. 
+
+Congratulations, my love. Here's to your next chapter. ♡</div>
+      <div class="signature" contenteditable="true" data-edit="signature">Always cheering you on, ♡</div>
+      <button class="secondary" id="restartBtn">Experience the journey again ↺</button>
+    </section>
+
+    <p class="edit-hint" id="editHint" hidden></p>
+    <footer>Made with love · One evolution at a time <span class="sparkle">✦</span></footer>
+  </main>
+
+  <script>
+    const welcome = document.getElementById('welcome');
+    const nav = document.getElementById('journeyNav');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const editHint = document.getElementById('editHint');
+    const panels = [0,1,2,3].map(n => document.getElementById('stage' + n));
+    const steps = [...document.querySelectorAll('.step')];
+    let current = -1;
+
+    function showStage(index) {
+      current = Math.max(0, Math.min(3, index));
+      welcome.hidden = true;
+      nav.hidden = false;
+      progressWrap.hidden = false;
+      editHint.hidden = false;
+      panels.forEach((panel, i) => panel.classList.toggle('active', i === current));
+      steps.forEach((step, i) => {
+        step.classList.toggle('active', i === current);
+        step.classList.toggle('done', i < current);
+        step.setAttribute('aria-current', i === current ? 'step' : 'false');
+      });
+      const pct = current === 3 ? 100 : (current + 1) / 4 * 100;
+      progressFill.style.width = pct + '%';
+      progressText.textContent = current === 3 ? 'Journey complete' : `Step ${current + 1} of 4`;
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    document.getElementById('beginBtn').addEventListener('click', () => showStage(0));
+    document.querySelectorAll('.next-btn').forEach(btn => btn.addEventListener('click', () => showStage(Number(btn.dataset.next))));
+    document.querySelectorAll('.back-btn').forEach(btn => btn.addEventListener('click', () => showStage(Number(btn.dataset.back))));
+    steps.forEach(step => step.addEventListener('click', () => {
+      const target = Number(step.dataset.step);
+      if (target <= Math.max(0, current)) showStage(target);
+    }));
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      panels.forEach(panel => panel.classList.remove('active'));
+      nav.hidden = true;
+      progressWrap.hidden = true;
+      editHint.hidden = true;
+      welcome.hidden = false;
+      current = -1;
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  </script>
+</body>
+</html>
